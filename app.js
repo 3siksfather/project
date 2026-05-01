@@ -197,3 +197,11 @@ optimizeButton.addEventListener("click", () => {
 renderInsights();
 renderSchedule();
 renderRecords();
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js").catch(() => {
+      // Local preview still works if the browser blocks service workers.
+    });
+  });
+}

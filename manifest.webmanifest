@@ -1,0 +1,19 @@
+{
+  "name": "내차 유지보수 AI 대시보드",
+  "short_name": "내차 대시보드",
+  "description": "차량 정비 일정, 유지비, 정비 기록, AI 점검 제안을 관리하는 앱",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f7f6",
+  "theme_color": "#14241f",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

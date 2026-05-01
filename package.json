@@ -1,0 +1,51 @@
+{
+  "name": "car-maintenance-ai-dashboard",
+  "version": "0.1.0",
+  "description": "내차 유지보수 AI 대시보드 데스크톱 앱",
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "node electron/start.js",
+    "build:win": "electron-builder --win portable",
+    "build:win-installer": "electron-builder --win nsis"
+  },
+  "keywords": [
+    "car",
+    "maintenance",
+    "dashboard",
+    "electron"
+  ],
+  "author": "3siksfather",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^37.0.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.3siksfather.car-maintenance-ai-dashboard",
+    "productName": "내차 유지보수 AI 대시보드",
+    "files": [
+      "index.html",
+      "styles.css",
+      "app.js",
+      "manifest.webmanifest",
+      "service-worker.js",
+      "app-icon.svg",
+      "electron/**/*"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": [
+        "portable",
+        "nsis"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
+}
