@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>내차 유지보수 AI 대시보드</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="sidebar" aria-label="차량 관리 메뉴">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">M</span>
+          <div>
+            <p class="eyebrow">AI Maintenance</p>
+            <h1>내차 대시보드</h1>
+          </div>
+        </div>
+
+        <nav class="nav-list" aria-label="주요 화면">
+          <a class="nav-item active" href="#overview">대시보드</a>
+          <a class="nav-item" href="#schedule">정비 일정</a>
+          <a class="nav-item" href="#records">정비 기록</a>
+          <a class="nav-item" href="#assistant">AI 진단</a>
+        </nav>
+
+        <section class="vehicle-card" aria-label="현재 차량">
+          <div class="vehicle-visual" aria-hidden="true">
+            <div class="car-body"></div>
+            <div class="car-window"></div>
+            <div class="wheel wheel-left"></div>
+            <div class="wheel wheel-right"></div>
+          </div>
+          <p class="eyebrow">등록 차량</p>
+          <h2>2021 Hyundai Sonata</h2>
+          <p>2.0 Gasoline · 48,240 km</p>
+        </section>
+      </aside>
+
+      <section class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">2026년 5월 1일 기준</p>
+            <h2>이번 달 유지보수 상태</h2>
+          </div>
+          <div class="topbar-actions">
+            <button class="icon-button" id="refreshInsights" title="AI 인사이트 새로고침" aria-label="AI 인사이트 새로고침">
+              ↻
+            </button>
+            <button class="primary-button" id="addRecord">정비 기록 추가</button>
+          </div>
+        </header>
+
+        <section class="hero-panel" id="overview">
+          <div class="hero-copy">
+            <p class="eyebrow">AI Risk Score</p>
+            <h2><span id="riskScore">82</span>점 · 양호</h2>
+            <p>
+              최근 주행거리와 정비 이력을 기준으로 2개 항목은 이번 달 안에 확인하는 것이 좋습니다.
+            </p>
+          </div>
+          <div class="gauge" role="img" aria-label="차량 유지보수 위험도 82점">
+            <div class="gauge-ring">
+              <span>82</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="metric-grid" aria-label="핵심 지표">
+          <article class="metric">
+            <p>다음 엔진오일</p>
+            <strong>1,760 km</strong>
+            <span>예상 5월 말</span>
+          </article>
+          <article class="metric">
+            <p>월 예상 비용</p>
+            <strong>₩184,000</strong>
+            <span>전월 대비 12% 절감</span>
+          </article>
+          <article class="metric">
+            <p>타이어 상태</p>
+            <strong>주의</strong>
+            <span>앞바퀴 편마모 가능성</span>
+          </article>
+          <article class="metric">
+            <p>보험/검사</p>
+            <strong>D-41</strong>
+            <span>자동차 검사 예약 권장</span>
+          </article>
+        </section>
+
+        <section class="content-grid">
+          <article class="panel" id="assistant">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">AI Assistant</p>
+                <h3>오늘의 점검 제안</h3>
+              </div>
+              <span class="status-pill">실시간 분석</span>
+            </div>
+            <ul class="insight-list" id="insightList"></ul>
+          </article>
+
+          <article class="panel" id="schedule">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">Upcoming</p>
+                <h3>정비 일정</h3>
+              </div>
+              <button class="text-button" id="optimizeSchedule">최적화</button>
+            </div>
+            <div class="timeline" id="timeline"></div>
+          </article>
+        </section>
+
+        <section class="records-panel" id="records">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">History</p>
+              <h3>최근 정비 기록</h3>
+            </div>
+            <label class="search-box">
+              <span>검색</span>
+              <input id="recordSearch" type="search" placeholder="오일, 타이어, 배터리" />
+            </label>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>날짜</th>
+                  <th>항목</th>
+                  <th>주행거리</th>
+                  <th>비용</th>
+                  <th>상태</th>
+                </tr>
+              </thead>
+              <tbody id="recordTable"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <dialog id="recordDialog" aria-labelledby="dialogTitle">
+      <form id="recordForm" class="record-form">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">New Record</p>
+            <h3 id="dialogTitle">정비 기록 추가</h3>
+          </div>
+          <button class="icon-button" type="button" id="closeDialog" aria-label="닫기">×</button>
+        </div>
+        <label>
+          항목
+          <input id="serviceName" required placeholder="예: 엔진오일 교환" />
+        </label>
+        <label>
+          주행거리
+          <input id="serviceMileage" type="number" required placeholder="49200" />
+        </label>
+        <label>
+          비용
+          <input id="serviceCost" type="number" required placeholder="92000" />
+        </label>
+        <menu>
+          <button class="text-button" type="button" id="cancelRecord">취소</button>
+          <button class="primary-button" id="saveRecord" type="submit">저장</button>
+        </menu>
+      </form>
+    </dialog>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
